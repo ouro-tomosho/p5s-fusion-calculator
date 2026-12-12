@@ -3,6 +3,7 @@
 import { readFile, rm, stat, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 
+const ROOT = fileURLToPath(new URL('../', import.meta.url));
 const DIST = fileURLToPath(new URL('../dist/', import.meta.url));
 const HTML_PATH = `${DIST}index.html`;
 const ASSETS_DIR = `${DIST}assets`;
@@ -42,13 +43,16 @@ const inlined = html
   // 否则执行时 #app 还没解析出来。
   .replace(scriptMatch[0], '')
   .replace(linkMatch[0], () => `<style>\n${css}\n</style>`)
-  .replace('</body>', () => `  <script>\n${js}\n  </script>\n  </body>`);
+  .replace('</body>', () => `  <script>\n${js}\n  </script>\n  </body>`)
+  .replace('<head>', '<head>\n  <!-- 构建产物：源码位于 src/index.html，请勿直接编辑本文件。 -->');
 
 await writeFile(HTML_PATH, inlined);
 // 分发用的文件名：index.html 留给本地预览，另存一份便于直接发送。
 await writeFile(`${DIST}p5s-fusion-calculator.html`, inlined);
+// GitHub Pages 直接使用仓库根目录的 index.html。
+await writeFile(`${ROOT}index.html`, inlined);
 await rm(ASSETS_DIR, { recursive: true, force: true });
 
 const { size } = await stat(HTML_PATH);
 const kb = (size / 1024).toFixed(2);
-console.log(`自包含产物：dist/index.html 与 dist/p5s-fusion-calculator.html（${kb} KB，无外部依赖）`);
+console.log(`自包含产物：根目录 index.html、dist/index.html、dist/p5s-fusion-calculator.html（${kb} KB，无外部依赖）`);

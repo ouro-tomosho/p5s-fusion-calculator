@@ -1,0 +1,228 @@
+{
+ "arcanas": {
+  "Fool": "愚者",
+  "Lovers": "恋爱",
+  "Magician": "魔术师",
+  "Hermit": "隐士",
+  "Priestess": "女教皇",
+  "Death": "死神",
+  "Devil": "恶魔",
+  "Moon": "月亮",
+  "Chariot": "战车",
+  "Hanged": "倒悬者",
+  "Hierophant": "教皇",
+  "Empress": "女皇",
+  "Justice": "正义",
+  "Emperor": "皇帝",
+  "Star": "星星",
+  "Temperance": "节制",
+  "Sun": "太阳",
+  "Strength": "力量",
+  "Fortune": "命运",
+  "Tower": "塔",
+  "Judgement": "审判"
+ },
+ "personas": {
+  "Arsene": {
+   "name": "亚森"
+  },
+  "Pixie": {
+   "name": "皮克希"
+  },
+  "Jack-o'-Lantern": {
+   "name": "杰克灯笼"
+  },
+  "Bicorn": {
+   "name": "双角兽"
+  },
+  "Silky": {
+   "name": "希路奇"
+  },
+  "Mokoi": {
+   "name": "恶灵"
+  },
+  "Andras": {
+   "name": "安德拉斯"
+  },
+  "Succubus": {
+   "name": "女梦魔"
+  },
+  "Slime": {
+   "name": "软泥怪"
+  },
+  "Hua Po": {
+   "name": "花魄"
+  },
+  "Berith": {
+   "name": "比利士"
+  },
+  "High Pixie": {
+   "name": "高等皮克希"
+  },
+  "Lamia": {
+   "name": "拉弥亚"
+  },
+  "Archangel": {
+   "name": "大天使"
+  },
+  "Orthrus": {
+   "name": "欧特鲁斯"
+  },
+  "Ame-no-Uzume": {
+   "name": "天钿女命"
+  },
+  "Pisaca": {
+   "name": "毕舍遮"
+  },
+  "Jack Frost": {
+   "name": "杰克霜精"
+  },
+  "Lilim": {
+   "name": "莉莉姆"
+  },
+  "Setanta": {
+   "name": "瑟坦特"
+  },
+  "Principality": {
+   "name": "权天使"
+  },
+  "Mothman": {
+   "name": "天蛾人"
+  },
+  "Kaiwan": {
+   "name": "迦温"
+  },
+  "Eligor": {
+   "name": "埃力格"
+  },
+  "Black Ooze": {
+   "name": "黑软泥怪"
+  },
+  "Mitra": {
+   "name": "密特拉"
+  },
+  "Legion": {
+   "name": "恶灵军团"
+  },
+  "Shiisaa": {
+   "name": "狮爷"
+  },
+  "Arahabaki": {
+   "name": "荒霸吐"
+  },
+  "Neko Shogun": {
+   "name": "猫将军"
+  },
+  "Unicorn": {
+   "name": "独角兽"
+  },
+  "Koppa Tengu": {
+   "name": "木叶天狗"
+  },
+  "Kikuri-Hime": {
+   "name": "菊理媛"
+  },
+  "Mithras": {
+   "name": "米特拉斯"
+  },
+  "Okuninushi": {
+   "name": "大国主"
+  },
+  "Queen Mab": {
+   "name": "妖精女王"
+  },
+  "Naga": {
+   "name": "那伽"
+  },
+  "Valkyrie": {
+   "name": "女武神"
+  },
+  "Hecatoncheires": {
+   "name": "百臂巨人"
+  },
+  "Ganesha": {
+   "name": "象头神"
+  },
+  "Sarasvati": {
+   "name": "妙音天女"
+  },
+  "Fortuna": {
+   "name": "福图娜"
+  },
+  "Raja Naga": {
+   "name": "那伽之王"
+  },
+  "Seth": {
+   "name": "赛特"
+  },
+  "Kurama Tengu": {
+   "name": "鞍马天狗"
+  },
+  "Bugs": {
+   "name": "巴古斯"
+  },
+  "Norn": {
+   "name": "诺伦"
+  },
+  "Lilith": {
+   "name": "莉莉丝"
+  },
+  "Nebiros": {
+   "name": "奈比洛斯"
+  },
+  "Trumpeter": {
+   "name": "吹号者"
+  },
+  "Cerberus": {
+   "name": "克鲁贝洛斯"
+  },
+  "Yatagarasu": {
+   "name": "八咫乌"
+  },
+  "Cu Chulainn": {
+   "name": "库夫林"
+  },
+  "Forneus": {
+   "name": "佛钮司"
+  },
+  "Thor": {
+   "name": "托尔"
+  },
+  "Dominion": {
+   "name": "主天使"
+  },
+  "Kali": {
+   "name": "迦梨"
+  },
+  "King Frost": {
+   "name": "霜精之王"
+  },
+  "Abaddon": {
+   "name": "阿巴顿"
+  },
+  "Black Frost": {
+   "name": "邪恶霜精"
+  },
+  "Siegfried": {
+   "name": "齐格菲"
+  },
+  "Mot": {
+   "name": "莫特"
+  },
+  "Mara": {
+   "name": "魔罗"
+  },
+  "Alice": {
+   "name": "爱丽丝"
+  },
+  "Yoshitsune": {
+   "name": "义经"
+  },
+  "Metatron": {
+   "name": "梅塔特隆"
+  },
+  "Lucifer": {
+   "name": "路西法"
+  }
+ }
+}

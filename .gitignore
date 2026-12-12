@@ -9,4 +9,8 @@ GLOSSARY.md
 AGENTS.md
 **/*.test.ts
 
+# 翻译时使用的本地图鉴存档，不是运行时资源。
+/面具图鉴.htm
+/技能图鉴.htm
+
 .vscode/

@@ -1,13 +1,7 @@
 import compConfig from '../data/comp-config.json';
 import { findPath, MAX_WAYPOINTS, type FusionGraph } from '../domain/search';
-import {
-  ELEMENT_ORDER,
-  elementLabel,
-  filterSkills,
-  SKILLS,
-  skillCardLocation,
-  type Skill,
-} from '../domain/skills';
+import { arcanaName, personaName } from '../domain/names';
+import { ELEMENT_ORDER, filterSkills, SKILLS, type Skill } from '../domain/skills';
 import type { Persona, PathResult, Step } from '../domain/types';
 
 const RULE_LABELS: Readonly<Record<string, string>> = {
@@ -56,9 +50,11 @@ function buildPersonaSelect(personas: readonly Persona[]): HTMLSelectElement {
 
   for (const [arcana, members] of groups) {
     const group = document.createElement('optgroup');
-    group.label = arcana;
+    group.label = arcanaName(arcana);
     for (const member of members) {
-      group.append(new Option(`${member.name} · Lv${member.level}`, member.name));
+      const option = new Option(`${personaName(member.name)} · Lv${member.level}`, member.name);
+      option.title = member.name;
+      group.append(option);
     }
     select.append(group);
   }
@@ -80,7 +76,7 @@ function renderSteps(steps: readonly Step[]): HTMLElement {
     step.ingredients.forEach((ingredient, position) => {
       if (position > 0) line.append(el('span', 'plus', ' + '));
       const chip = el('span', 'ingredient');
-      chip.append(el('span', 'name', ingredient));
+      chip.append(el('span', 'name', personaName(ingredient)));
       if (ingredient === step.carried) {
         chip.append(el('span', 'tag carried', '上一步产物'));
       } else {
@@ -93,7 +89,7 @@ function renderSteps(steps: readonly Step[]): HTMLElement {
       line.append(chip);
     });
     line.append(el('span', 'arrow', ' → '));
-    line.append(el('span', 'product', step.product));
+    line.append(el('span', 'product', personaName(step.product)));
     item.append(line);
 
     list.append(item);
@@ -128,7 +124,7 @@ function renderResult(
         const text = el(
           'span',
           undefined,
-          `去掉途径点「${relaxation.waypoint}」后可行 —— ${relaxation.steps.length} 步，总花费 ${yen(relaxation.totalCost)}`,
+          `去掉途径点「${personaName(relaxation.waypoint)}」后可行 —— ${relaxation.steps.length} 步，总花费 ${yen(relaxation.totalCost)}`,
         );
         const button = el('button', 'link', '改用这个方案');
         button.addEventListener('click', () => onUseRelaxation(relaxation.waypoint));
@@ -156,7 +152,7 @@ function renderSkillTable(container: HTMLElement, skills: readonly Skill[]): voi
 
   const head = el('thead');
   const headRow = el('tr');
-  for (const label of ['技能', '元素', '技能卡', '效果']) {
+  for (const label of ['技能名', '属性', '介绍', '隶属']) {
     headRow.append(el('th', undefined, label));
   }
   head.append(headRow);
@@ -166,9 +162,9 @@ function renderSkillTable(container: HTMLElement, skills: readonly Skill[]): voi
   for (const skill of skills) {
     const row = el('tr');
     row.append(el('td', 'skill-name', skill.name));
-    row.append(el('td', 'skill-element', elementLabel(skill.element)));
-    row.append(el('td', 'skill-card', skillCardLocation(skill.rank)));
-    row.append(el('td', 'skill-effect', skill.effect));
+    row.append(el('td', 'skill-element', skill.element));
+    row.append(el('td', 'skill-desc', skill.desc));
+    row.append(el('td', 'skill-owners', skill.owners.length > 0 ? skill.owners.join('、') : '—'));
     body.append(row);
   }
   table.append(body);
@@ -190,7 +186,7 @@ export function mountApp(root: HTMLElement, graph: FusionGraph): void {
     el(
       'p',
       'subtitle',
-      '选择起点、终点与最多 8 个途径点，算出最省钱的一条融合路径。数据来自 megaten-fusion-tool（Unlicense）。',
+      '选择起点、终点与最多 8 个途径点，算出最省钱的一条融合路径。融合数据来自 megaten-fusion-tool（Unlicense），面具与技能中文名来自 bilibili 女神转生 WIKI。',
     ),
   );
   root.append(header);
@@ -236,18 +232,17 @@ export function mountApp(root: HTMLElement, graph: FusionGraph): void {
   const skillControls = el('div', 'card form');
   const searchInput = el('input', 'search');
   searchInput.type = 'search';
-  searchInput.placeholder = '搜索技能名或效果文本';
+  searchInput.placeholder = '搜索技能名、介绍或隶属';
 
   const elementSelect = el('select');
-  elementSelect.append(new Option('全部元素', 'all'));
+  elementSelect.append(new Option('全部属性', 'all'));
   for (const element of ELEMENT_ORDER) {
-    elementSelect.append(new Option(elementLabel(element), element));
+    elementSelect.append(new Option(element, element));
   }
 
   const sortSelect = el('select');
-  sortSelect.append(new Option('按名称排序', 'name'));
-  sortSelect.append(new Option('按元素排序', 'element'));
-  sortSelect.append(new Option('按技能卡排序', 'rank'));
+  sortSelect.append(new Option('按技能名排序', 'name'));
+  sortSelect.append(new Option('按属性排序', 'element'));
 
   skillControls.append(field('搜索', searchInput), field('元素', elementSelect), field('排序', sortSelect));
   const skillTableContainer = el('div', 'card');
@@ -265,7 +260,7 @@ export function mountApp(root: HTMLElement, graph: FusionGraph): void {
     }
     for (const waypoint of state.waypoints) {
       const chip = el('span', 'chip');
-      chip.append(el('span', undefined, waypoint));
+      chip.append(el('span', undefined, personaName(waypoint)));
       const remove = el('button', 'chip-remove', '×');
       remove.addEventListener('click', () => {
         state.waypoints = state.waypoints.filter((name) => name !== waypoint);
@@ -284,9 +279,13 @@ export function mountApp(root: HTMLElement, graph: FusionGraph): void {
     const sorted = [...filtered];
     const mode = sortSelect.value;
     if (mode === 'element') {
-      sorted.sort((a, b) => a.element.localeCompare(b.element) || a.name.localeCompare(b.name));
-    } else if (mode === 'rank') {
-      sorted.sort((a, b) => a.rank - b.rank || a.name.localeCompare(b.name));
+      sorted.sort(
+        (a, b) =>
+          ELEMENT_ORDER.indexOf(a.element) - ELEMENT_ORDER.indexOf(b.element) ||
+          a.name.localeCompare(b.name, 'zh-Hans-CN'),
+      );
+    } else {
+      sorted.sort((a, b) => a.name.localeCompare(b.name, 'zh-Hans-CN'));
     }
     renderSkillTable(skillTableContainer, sorted);
   };

@@ -315,18 +315,21 @@ button.link {
   white-space: nowrap;
 }
 
-.skill-element,
-.skill-card {
+.skill-element {
   white-space: nowrap;
+  color: var(--muted);
+}
+
+.skill-desc {
+  color: var(--text);
+}
+
+.skill-owners {
   color: var(--muted);
 }
 
 @media (max-width: 640px) {
   .skill-table {
     font-size: 12px;
-  }
-  .skill-table .skill-card,
-  .skill-table thead th:nth-child(3) {
-    display: none;
   }
 }

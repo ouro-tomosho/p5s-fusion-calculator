@@ -1,60 +1,18 @@
-import compConfig from '../data/comp-config.json';
-import skillData from '../data/skill-data.json';
+import data from '../data/skills-cn.json';
 
 export interface Skill {
   readonly name: string;
   readonly element: string;
-  readonly rank: number;
-  readonly effect: string;
+  readonly desc: string;
+  readonly owners: readonly string[];
 }
 
-const RAW = skillData as unknown as Record<
-  string,
-  { element?: string; rank?: number; effect?: string }
->;
+const RAW = data as { elements: readonly string[]; skills: readonly Skill[] };
 
-export const SKILLS: readonly Skill[] = Object.entries(RAW)
-  .map(([name, raw]) => ({
-    name,
-    element: raw.element ?? 'pas',
-    rank: raw.rank ?? 99,
-    effect: raw.effect ?? '',
-  }))
-  .sort((a, b) => a.name.localeCompare(b.name));
+export const SKILLS: readonly Skill[] = RAW.skills;
 
-export const ELEMENT_ORDER: readonly string[] = [
-  ...(compConfig.resistElems as string[]),
-  ...(compConfig.skillElems as string[]),
-];
-
-export const ELEMENT_LABELS: Readonly<Record<string, string>> = {
-  phy: '物理',
-  gun: '铳击',
-  fir: '火炎',
-  ice: '冰冻',
-  ele: '电击',
-  win: '疾风',
-  psy: '念动',
-  nuk: '核热',
-  lig: '祝福',
-  dar: '咒怨',
-  alm: '万能',
-  ail: '异常',
-  rec: '治疗',
-  sup: '辅助',
-  pas: '被动',
-};
-
-const SKILL_CARD_LOCATIONS = compConfig.skillCardRanks as string[];
-
-export function skillCardLocation(rank: number): string {
-  const location = SKILL_CARD_LOCATIONS[rank - 1];
-  return location ? `技能卡：${location}` : '无技能卡';
-}
-
-export function elementLabel(element: string): string {
-  return ELEMENT_LABELS[element] ?? element;
-}
+/** 属性筛选项，顺序与图鉴一致。 */
+export const ELEMENT_ORDER: readonly string[] = RAW.elements;
 
 export interface SkillFilter {
   readonly term?: string;
@@ -68,7 +26,8 @@ export function filterSkills(skills: readonly Skill[], filter: SkillFilter): Ski
     if (!term) return true;
     return (
       skill.name.toLocaleLowerCase().includes(term) ||
-      skill.effect.toLocaleLowerCase().includes(term)
+      skill.desc.toLocaleLowerCase().includes(term) ||
+      skill.owners.some((owner) => owner.toLocaleLowerCase().includes(term))
     );
   });
 }

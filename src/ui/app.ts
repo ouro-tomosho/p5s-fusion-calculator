@@ -217,6 +217,12 @@ export function mountApp(root: HTMLElement, graph: FusionGraph): void {
   form.append(field('起点', startSelect), field('终点', targetSelect));
   form.append(field('添加途径点', waypointSelect));
 
+  const twoBodyOnly = el('input', 'checkbox');
+  twoBodyOnly.type = 'checkbox';
+  const twoBodyLabel = el('label', 'checkbox-field');
+  twoBodyLabel.append(twoBodyOnly, el('span', 'checkbox-text', '仅使用二体融合（排除三体及以上配方）'));
+  form.append(twoBodyLabel);
+
   const actions = el('div', 'actions');
   const addButton = el('button', 'secondary', '添加途径点');
   const computeButton = el('button', 'primary', '计算路径');
@@ -246,7 +252,7 @@ export function mountApp(root: HTMLElement, graph: FusionGraph): void {
 
   root.append(pathPanel, skillsPanel);
 
-  const state = { waypoints: [] as string[] };
+  const state = { waypoints: [] as string[], twoBodyOnly: false };
 
   const renderChips = (): void => {
     chips.textContent = '';
@@ -282,7 +288,10 @@ export function mountApp(root: HTMLElement, graph: FusionGraph): void {
       renderResult(resultContainer, { kind: 'invalid', message: '请先选择起点与终点。' }, () => {});
       return;
     }
-    const result = findPath({ start, target, waypoints: state.waypoints }, graph);
+    const result = findPath(
+      { start, target, waypoints: state.waypoints, twoBodyOnly: state.twoBodyOnly },
+      graph,
+    );
     renderResult(resultContainer, result, (waypoint) => {
       state.waypoints = state.waypoints.filter((name) => name !== waypoint);
       renderChips();
@@ -308,6 +317,11 @@ export function mountApp(root: HTMLElement, graph: FusionGraph): void {
   });
 
   computeButton.addEventListener('click', compute);
+
+  twoBodyOnly.addEventListener('change', () => {
+    state.twoBodyOnly = twoBodyOnly.checked;
+    if (startSelect.value && targetSelect.value) compute();
+  });
 
   clearButton.addEventListener('click', () => {
     state.waypoints = [];

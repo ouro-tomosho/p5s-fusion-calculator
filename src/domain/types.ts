@@ -30,6 +30,8 @@ export interface PathQuery {
   readonly start: string;
   readonly target: string;
   readonly waypoints?: readonly string[];
+  /** 只允许使用恰好两个素材的配方，排除三体及以上的 pair / 特殊配方。 */
+  readonly twoBodyOnly?: boolean;
 }
 
 export interface Relaxation {

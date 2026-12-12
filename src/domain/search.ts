@@ -87,8 +87,10 @@ function search(
   target: string,
   waypoints: readonly string[],
   graph: FusionGraph,
+  twoBodyOnly: boolean,
 ): Solution | null {
   const { compendium, byIngredient } = graph;
+  const allowed = (recipe: Recipe): boolean => !twoBodyOnly || recipe.ingredients.length <= 2;
 
   const bits = new Map<string, number>();
   waypoints.forEach((name, index) => bits.set(name, 1 << index));
@@ -110,6 +112,7 @@ function search(
 
   // 第一步必须消耗起点；此时没有任何沿链传递的产物，所有素材都计价。
   for (const recipe of byIngredient.get(start) ?? []) {
+    if (!allowed(recipe)) continue;
     const cost = costOf(recipe.ingredients);
     const key = keyOf(recipe.result, maskOf(recipe.ingredients));
     if (cost < (dist.get(key) ?? Number.POSITIVE_INFINITY)) {
@@ -132,6 +135,7 @@ function search(
     }
 
     for (const recipe of byIngredient.get(product) ?? []) {
+      if (!allowed(recipe)) continue;
       const nextCost = cost + costOf(recipe.ingredients) - priceOf(compendium, product);
       const nextKey = keyOf(recipe.result, maskOf(recipe.ingredients, mask));
       if (nextCost < (dist.get(nextKey) ?? Number.POSITIVE_INFINITY)) {
@@ -198,7 +202,8 @@ export function findPath(query: PathQuery, graph: FusionGraph): PathResult {
   // 终点本身就是路径的最后产物，因此把终点列为途径点时视为已经满足。
   const required = waypoints.filter((name) => name !== query.target);
 
-  const solution = search(query.start, query.target, required, graph);
+  const twoBodyOnly = query.twoBodyOnly ?? false;
+  const solution = search(query.start, query.target, required, graph, twoBodyOnly);
   if (solution) {
     return { kind: 'path', steps: solution.steps, totalCost: solution.totalCost };
   }
@@ -210,6 +215,7 @@ export function findPath(query: PathQuery, graph: FusionGraph): PathResult {
       query.target,
       required.filter((name) => name !== waypoint),
       graph,
+      twoBodyOnly,
     );
     if (relaxed) {
       relaxations.push({ waypoint, steps: relaxed.steps, totalCost: relaxed.totalCost });

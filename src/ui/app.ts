@@ -240,11 +240,7 @@ export function mountApp(root: HTMLElement, graph: FusionGraph): void {
     elementSelect.append(new Option(element, element));
   }
 
-  const sortSelect = el('select');
-  sortSelect.append(new Option('按技能名排序', 'name'));
-  sortSelect.append(new Option('按属性排序', 'element'));
-
-  skillControls.append(field('搜索', searchInput), field('元素', elementSelect), field('排序', sortSelect));
+  skillControls.append(field('搜索', searchInput), field('属性', elementSelect));
   const skillTableContainer = el('div', 'card');
   skillsPanel.append(skillControls, skillTableContainer);
 
@@ -276,18 +272,7 @@ export function mountApp(root: HTMLElement, graph: FusionGraph): void {
       term: searchInput.value,
       element: elementSelect.value,
     });
-    const sorted = [...filtered];
-    const mode = sortSelect.value;
-    if (mode === 'element') {
-      sorted.sort(
-        (a, b) =>
-          ELEMENT_ORDER.indexOf(a.element) - ELEMENT_ORDER.indexOf(b.element) ||
-          a.name.localeCompare(b.name, 'zh-Hans-CN'),
-      );
-    } else {
-      sorted.sort((a, b) => a.name.localeCompare(b.name, 'zh-Hans-CN'));
-    }
-    renderSkillTable(skillTableContainer, sorted);
+    renderSkillTable(skillTableContainer, filtered);
   };
 
   const compute = (): void => {
@@ -335,7 +320,6 @@ export function mountApp(root: HTMLElement, graph: FusionGraph): void {
 
   searchInput.addEventListener('input', renderSkills);
   elementSelect.addEventListener('change', renderSkills);
-  sortSelect.addEventListener('change', renderSkills);
 
   const switchTab = (which: 'path' | 'skills'): void => {
     const showingPath = which === 'path';

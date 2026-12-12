@@ -186,7 +186,7 @@ export function mountApp(root: HTMLElement, graph: FusionGraph): void {
     el(
       'p',
       'subtitle',
-      '选择起点、终点与最多 8 个途径点，算出最省钱的一条融合路径。融合数据来自 megaten-fusion-tool（Unlicense），面具与技能中文名来自 bilibili 女神转生 WIKI。',
+      '选择起点、终点与最多 8 个途径点，算出最省钱的一条融合路径。融合数据与技能表顺序来自 megaten-fusion-tool（Unlicense），中文译名参考 bilibili 女神转生 WIKI 与萌娘百科。',
     ),
   );
   root.append(header);

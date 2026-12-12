@@ -1,0 +1,12 @@
+node_modules/
+dist/
+*.local
+
+# 按 AGENTS.md 约定：只提交项目运行所需的文件。
+.scratch/
+docs/
+GLOSSARY.md
+AGENTS.md
+**/*.test.ts
+
+.vscode/
